@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla sign-in result</title>
+<body style="font-family:sans-serif;max-width:40em;margin:2em auto;padding:0 1em">
+<h2>Tesla authorization</h2>
+<p id="msg">Waiting...</p>
+<pre id="out" style="white-space:pre-wrap;word-break:break-all;background:#eee;padding:1em;display:none"></pre>
+<script>
+var p=new URLSearchParams(location.search), o=document.getElementById('out'), m=document.getElementById('msg');
+if(p.get('code')){m.textContent='Authorization succeeded. Copy this code and paste it into the secure form (it expires in a few minutes and works once):';o.style.display='block';o.textContent=p.get('code')+(p.get('state')?'\n\nstate: '+p.get('state'):'');}
+else if(p.get('error')){m.textContent='Tesla returned an error: '+p.get('error')+' '+(p.get('error_description')||'');}
+else{m.textContent='No code in this URL.';}
+</script>
+</body>
